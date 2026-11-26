@@ -1,107 +1,751 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Viriditas Alchemy</title>
+    <title>Viriditas Alchemy — Saint Hildegard of Bingen</title>
+
+    <!-- Font Storici e Gotici di Alta Leggibilità -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Uncial+Antiqua&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --bg-dark: #140f0b;
+            --parchment-light: #f4ebd8;
+            --parchment-mid: #e6d7b9;
+            --parchment-shadow: #cbb68e;
+            --ink-primary: #261b12;
+            --ink-muted: #4a3728;
+            --gold-antique: #b89653;
+            --gold-bright: #d4af37;
+            --wood-dark: #2c1e14;
+            --viriditas-green: #243b28;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: Georgia, serif;
-            max-width: 1000px;
-            margin: auto;
-            padding: 40px;
-            line-height: 1.8;
-            background-color: #f8f7f3;
-            color: #2b2b2b;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(184, 150, 83, 0.14) 0%, transparent 65%),
+                radial-gradient(circle at 50% 100%, rgba(36, 59, 40, 0.25) 0%, transparent 70%);
+            color: var(--ink-primary);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 21px;
+            line-height: 1.78;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Barra di Navigazione Gotica --- */
+        .gothic-menu {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(180deg, #241910 0%, #352619 100%);
+            padding: 18px 20px;
+            text-align: center;
+            border-top: 2px solid var(--gold-antique);
+            border-bottom: 2px solid var(--gold-antique);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+        }
+
+        .gothic-menu a {
+            font-family: 'Uncial Antiqua', cursive;
+            font-size: 21px;
+            color: #e4d4a8;
+            text-decoration: none;
+            margin: 0 18px;
+            letter-spacing: 1px;
+            transition: all 0.35s ease;
+            position: relative;
+            display: inline-block;
+            padding: 4px 0;
+        }
+
+        .gothic-menu a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: var(--gold-bright);
+            transition: all 0.35s ease;
+            transform: translateX(-50%);
+        }
+
+        .gothic-menu a:hover {
+            color: var(--gold-bright);
+            text-shadow: 0 0 12px rgba(212, 175, 55, 0.55);
+        }
+
+        .gothic-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* --- Foglio di Pergamena Centrale (Scriptorium) --- */
+        .manuscript-wrapper {
+            max-width: 960px;
+            margin: 55px auto 80px auto;
+            padding: 16px;
+            background: linear-gradient(135deg, #8c6d38 0%, #d4af37 30%, #7a5c29 65%, #b89653 100%);
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.85),
+                0 0 0 1px rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+        }
+
+        .manuscript-page {
+            background-color: var(--parchment-light);
+            background-image:
+                radial-gradient(ellipse at center, rgba(255, 250, 240, 0.65) 0%, rgba(224, 206, 172, 0.45) 75%, rgba(182, 155, 110, 0.55) 100%),
+                repeating-linear-gradient(0deg, rgba(139, 108, 66, 0.03) 0px, rgba(139, 108, 66, 0.03) 1px, transparent 1px, transparent 4px);
+            padding: 65px 75px 80px 75px;
+            border: 2px solid var(--wood-dark);
+            outline: 1px solid var(--gold-antique);
+            outline-offset: -10px;
+            position: relative;
+        }
+
+        /* Angoli decorativi dorati */
+        .corner-ornament {
+            position: absolute;
+            width: 36px;
+            height: 36px;
+            border-color: var(--gold-antique);
+            border-style: solid;
+            pointer-events: none;
+        }
+        .corner-tl { top: 18px; left: 18px; border-width: 2px 0 0 2px; }
+        .corner-tr { top: 18px; right: 18px; border-width: 2px 2px 0 0; }
+        .corner-bl { bottom: 18px; left: 18px; border-width: 0 0 2px 2px; }
+        .corner-br { bottom: 18px; right: 18px; border-width: 0 2px 2px 0; }
+
+        /* --- Titoli Gotici ed Epigrafici --- */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'UnifrakturCook', cursive;
+            text-align: center;
+            color: #7c5c22;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 6px rgba(44, 30, 20, 0.15);
+            margin-top: 52px;
+            margin-bottom: 24px;
+            line-height: 1.25;
         }
 
         h1 {
-            text-align: center;
-            color: #2b5d34;
+            font-size: 3.1rem;
+            color: var(--viriditas-green);
+            letter-spacing: 3px;
+            margin-top: 60px;
+            margin-bottom: 12px;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8), 0 3px 10px rgba(36, 59, 40, 0.2);
         }
 
         h2 {
-            color: #2b5d34;
-            margin-top: 40px;
+            font-size: 2.25rem;
+            position: relative;
+            padding-bottom: 14px;
         }
 
+        h2::after {
+            content: "✦  ❧  ✦";
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--gold-antique);
+            letter-spacing: 6px;
+            margin-top: 8px;
+            font-weight: normal;
+        }
+
+        /* --- Logo Principale --- */
+        .logo-container {
+            text-align: center;
+            margin: 10px auto 45px auto;
+        }
+
+        .logo-container img {
+            width: 450px;
+            max-width: 90%;
+            display: block;
+            margin: 0 auto;
+            mix-blend-mode: multiply;
+            filter: contrast(1.06) drop-shadow(0 6px 14px rgba(44, 30, 20, 0.15));
+        }
+
+        /* --- Paragrafi e Capolettera Miniato --- */
         p {
-            margin-bottom: 20px;
+            margin-bottom: 22px;
             text-align: justify;
+            hyphens: auto;
+            color: var(--ink-primary);
         }
 
-        .intro {
-            font-size: 1.1em;
+        p.intro {
+            font-size: 22px;
+            line-height: 1.85;
+            padding: 28px 32px;
+            background: rgba(255, 252, 245, 0.45);
+            border-top: 1px solid rgba(184, 150, 83, 0.55);
+            border-bottom: 1px solid rgba(184, 150, 83, 0.55);
+            margin-bottom: 45px;
+        }
+
+        p.intro::first-letter {
+            font-family: 'UnifrakturCook', cursive;
+            float: left;
+            font-size: 4.6rem;
+            line-height: 0.82;
+            padding: 8px 16px 4px 4px;
+            color: var(--viriditas-green);
+            text-shadow: 2px 2px 0px var(--gold-antique);
+        }
+
+        strong {
+            color: #1b120b;
+            font-weight: 700;
+        }
+
+        em {
+            color: var(--viriditas-green);
+            font-style: italic;
+        }
+
+        /* --- Ritratto di Santa Ildegarda --- */
+        .portrait-frame {
+            width: 100%;
+            text-align: center;
+            margin: 38px auto 44px auto;
+        }
+
+        .portrait-frame img {
+            display: block;
+            margin: 0 auto;
+            width: 300px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            padding: 7px;
+            background: linear-gradient(145deg, var(--gold-bright), var(--wood-dark), var(--gold-antique));
+            box-shadow:
+                0 14px 32px rgba(26, 17, 10, 0.35),
+                0 0 0 1px rgba(184, 150, 83, 0.5);
+        }
+
+        .portrait-caption {
+            text-align: center !important;
+            margin-top: 16px;
+            font-size: 19px;
+            color: var(--ink-muted);
+            letter-spacing: 0.4px;
+        }
+
+
+
+        /* --- Citazioni Solenni (Blockquote) --- */
+        blockquote {
+            margin: 44px auto;
+            padding: 28px 40px;
+            max-width: 88%;
+            background: linear-gradient(90deg, rgba(184, 150, 83, 0.08) 0%, rgba(184, 150, 83, 0.18) 50%, rgba(184, 150, 83, 0.08) 100%);
+            border-left: 3px solid var(--gold-antique);
+            border-right: 3px solid var(--gold-antique);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-style: italic;
+            font-weight: 600;
+            text-align: center;
+            color: var(--wood-dark);
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(139, 108, 66, 0.08);
+        }
+
+        /* --- Liste Alchemiche --- */
+        ul {
+            list-style: none;
+            padding: 24px 36px;
+            margin: 28px auto 36px auto;
+            max-width: 88%;
+            background: rgba(255, 252, 245, 0.42);
+            border: 1px solid rgba(184, 150, 83, 0.45);
+            border-radius: 3px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 14px;
+            font-size: 20.5px;
+            color: var(--ink-primary);
+        }
+
+        ul li:last-child {
+            margin-bottom: 0;
+        }
+
+        ul li::before {
+            content: "❖";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--viriditas-green);
+            font-size: 16px;
+        }
+
+        /* --- Chiusura & Divisori --- */
+        .center-verse {
+            text-align: center !important;
+            font-size: 22px;
+            line-height: 1.9;
+            margin: 30px auto;
+        }
+
+        .alchemical-divider {
+            text-align: center;
+            margin: 55px auto 35px auto;
+            color: var(--gold-antique);
+            font-size: 22px;
+            letter-spacing: 12px;
+        }
+
+        /* --- Responsive per Schermi Piccoli --- */
+        @media (max-width: 768px) {
+            .gothic-menu a {
+                font-size: 17px;
+                margin: 6px 10px;
+            }
+            .manuscript-wrapper {
+                margin: 20px 10px 40px 10px;
+                padding: 8px;
+            }
+            .manuscript-page {
+                padding: 36px 24px 48px 24px;
+                outline-offset: -6px;
+            }
+            h1 {
+                font-size: 2.3rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            body {
+                font-size: 19px;
+            }
+            p.intro {
+                padding: 20px 16px;
+                font-size: 19.5px;
+            }
+            blockquote {
+                padding: 20px 18px;
+                font-size: 21px;
+                max-width: 100%;
+            }
+            ul {
+                padding: 18px 20px;
+                max-width: 100%;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>Viriditas Alchemy</h1>
+    <nav class="gothic-menu">
+        <a href="#home">Home</a>
+        <a href="#hildegard">Saint Hildegard</a>
+        <a href="#viriditas">Viriditas</a>
+        <a href="#letters">Letters</a>
+        <a href="#visions">Visions</a>
+        <a href="#contact">Contact</a>
+    </nav>
 
-    <p class="intro">
-        The sacred wisdom of Viriditas did not remain confined within the monastery
-        of Rupertsberg. Hildegard of Bingen became a guide and inspiration to many
-        remarkable souls of her time: from the great Saint Bernard of Clairvaux,
-        who recognized her prophetic gift, to Guibert of Gembloux, her loyal disciple
-        and secretary, and even Emperor Frederick Barbarossa, who sought her counsel.
+    <main class="manuscript-wrapper" id="home">
+        <article class="manuscript-page">
+            <div class="corner-ornament corner-tl"></div>
+            <div class="corner-ornament corner-tr"></div>
+            <div class="corner-ornament corner-bl"></div>
+            <div class="corner-ornament corner-br"></div>
+
+            <div class="logo-container">
+                <img src="Viriditas Alchemy.png" alt="Viriditas Alchemy">
+            </div>
+
+            <p class="intro">
+                Viriditas Alchemy was founded from a conviction that has accompanied <strong>Dr. Eadweard Eleazar Majors</strong> throughout decades of study, contemplation, and research: that modern humanity has achieved immense technological power while gradually losing contact with the deeper principles that once united wisdom, nature, beauty, health, and spiritual meaning. In the works of <strong>Saint Hildegard of Bingen</strong>, Eleazar discovered not merely a medieval mystic, but one of the last great representatives of a civilization in which science, philosophy, medicine, theology, music, and natural observation still formed a single harmonious vision of reality. The concept of <em>Viriditas</em>, the life-giving force that animates creation, became for him both a symbol and a mission: the restoration of balance within a fragmented age. Viriditas Alchemy was therefore conceived not simply as a project devoted to herbal wisdom and natural well-being, but as an intellectual and spiritual endeavor dedicated to recovering a forgotten heritage of knowledge. Drawing inspiration from the great monastic traditions of Europe, from the natural philosophy of Hildegard, and from the perennial search for harmony that has animated sages, physicians, philosophers, and visionaries throughout history, Viriditas Alchemy seeks to remind modern individuals that true flourishing begins when human beings rediscover their rightful place within the living order of creation. It is an invitation to return to depth in an age of superficiality, to wisdom in an age of information, and to harmony in an age of fragmentation. In this sense, Viriditas is not only the greening power described by Hildegard; it is also a symbol of renewal, culture, dignity, and the enduring aspiration of the human spirit toward wholeness.
+            </p>
+
+            <h2 id="hildegard">Who Was Saint Hildegard of Bingen?</h2>
+
+            <div class="portrait-frame">
+                <img src="Hildegard Von Bingen .jpg" alt="Saint Hildegard of Bingen">
+                <p class="portrait-caption">
+                    <em>Saint Hildegard of Bingen, Visionary of Viriditas.</em>
+                </p>
+            </div>
+
+            <p>
+                Born in 1098 into a noble Rhineland family, <strong>Saint Hildegard of Bingen</strong> emerged as one of the most extraordinary women of the Middle Ages. Abbess, mystic, theologian, composer, healer, philosopher, naturalist, and visionary, she transcended the boundaries of her age and became one of the most influential voices in Christian civilization.
+            </p>
+
+            <p>
+                At a time when few women could exercise authority beyond the walls of a monastery, Hildegard's wisdom reached the highest levels of European society. Her reputation for insight, holiness, and intellectual brilliance attracted princes, bishops, abbots, scholars, and rulers from across the continent.
+            </p>
+
+            <p id="letters">
+                She maintained an extensive correspondence with some of the most powerful figures of her era, including Emperor Frederick Barbarossa, Pope Eugene III, Pope Anastasius IV, Pope Adrian IV, Pope Alexander III, and Saint Bernard of Clairvaux. Kings, nobles, monks, and ordinary believers sought her counsel, guidance, and prayers. Her letters were not humble requests for favor, but fearless admonitions, spiritual instructions, and prophetic warnings addressed to the most powerful men of her age.
+            </p>
+
+            <p>
+                Hildegard possessed a rare gift: she spoke to emperors with the same authority with which she addressed peasants. She reminded rulers that power without wisdom leads to ruin, that pride blinds the soul, and that every earthly throne remains subject to Divine judgment. Her courage earned both admiration and reverence throughout Christendom.
+            </p>
+
+            <p id="visions">
+                From childhood she experienced visions of what she called the <em>Living Light</em> (<em>Umbra Viventis Lucis</em>). These were not dreams but vivid spiritual experiences that, according to her testimony, revealed the hidden harmony between God, humanity, and creation.
+            </p>
+
+            <p>
+                Within these revelations she perceived the profound mystery of <em>Viriditas</em>, the sacred life-force present in all living things. To Hildegard, Viriditas was the green vitality through which creation flourishes, the divine energy of growth, renewal, healing, beauty, and abundance. It was the invisible force that transformed seeds into forests, weakness into strength, and despair into hope.
+            </p>
+
+            <p>
+                Nearly nine centuries later, her message remains strikingly relevant. Modern humanity possesses unprecedented technology and knowledge, yet often struggles with imbalance, stress, disconnection from nature, and spiritual emptiness. Hildegard's teachings offer a timeless vision in which body, mind, soul, and the natural world exist in harmony rather than conflict.
+            </p>
+
+            <p>
+                What makes her so compelling today is her unique ability to unite medicine and spirituality, science and faith, discipline and compassion, intellect and intuition. Long before the rise of holistic wellness, she taught that genuine well-being begins when human beings live in accordance with the natural order established by God.
+            </p>
+
+            <p>
+                For this reason, Saint Hildegard is remembered not merely as a medieval abbess, but as a luminous guide whose wisdom continues to inspire physicians, scholars, spiritual seekers, musicians, herbalists, and all those who search for balance in an increasingly fragmented world.
+            </p>
+
+            <blockquote>
+                "Viriditas is the hidden greenness of life, the sacred force through which creation is renewed."
+            </blockquote>
+
+            <h2>Works, Recognition, and Modern Esoteric Studies</h2>
+
+            <p>The architecture of knowledge preserved in the obscurest palimpsests attributed to the Rupertsberg school does not operate on the plane of mere galenic pharmacopoeia, but rather on the energetic transduction of matter. In the codified lexicon of the adepts, <em>Viriditas</em> acts as a pure negentropic principle: a coherent force opposing the thermodynamic dissipation of biological systems. Where ordinary medicine intervenes upon the chemical symptom, the transmutative practice operates upon the crystalline resonance of interstitial fluids, exploiting the molecular geometry of structured water to convey vibrational information across the blood-brain barrier.</p>
+
+            <p>A crucial chapter, almost entirely ignored by exoteric exegesis, concerns the operational role of the <em>Lingua Ignota</em> and its ciphered <em>Litterae</em>. In the vanguard laboratories of the early twentieth century, these glyphs were not interpreted as mere linguistic amusement or monastic secret codes, but as cymatic diagrams—true acoustic matrices capable of altering the surface tension of extractive solutions during the phases of spagyric maceration.</p>
+
+            <p>According to the reconstructed experimental protocols, the preparation of the elixirs required that plant substances be subjected to specific harmonic intervals, derived from the modal scales of the <em>Symphonia armonie celestium revelationum</em>. The operational hypothesis postulated that sound phase coherence induced an anomalous polymerization within the active principles—such as <em>galbanum</em>, <em>pyrethrum</em>, and <em>styrax</em> resins—thereby increasing their neurochemical bioavailability to the point of triggering states of synaptic hyper-lucidity and a drastic reduction of the central fatigue threshold.</p>
+
+            <p>Within the wing reserved for biophysical experimentation at Wewelsburg Castle, research pushed beyond herbalism, integrating the Hildegardian theory of the four elements and the two humors with nascent biophotonics (anticipating by decades the studies on ultra-weak cellular photon emission). Institute analysts interpreted the Abbess’s cosmic visions—in particular the description of the Cosmic Man inscribed within the wheel of winds and planetary spheres—as a topographical map of the human autonomic nervous system and its endocrine glands, identifying the pineal gland as the "hearth of celestial fire."</p>
+
+            <div class="alchemical-divider">❖ ✦ ❖</div>
+
+            <h1 id="viriditas">VIRIDITAS TEMPERANTIA</h1>
+
+<div style="text-align:center; margin:30px 0;">
+    <img src="viriditaslogo.jpg"
+         alt="Viriditas Temperantia"
+         style="width:220px; height:auto; max-width:90%; display:block; margin:auto; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.35);">
+</div>
+
+            <h2>The Elixir of Natural Harmony</h2>
+
+            <p class="center-verse"><strong>Rediscover Original Balance</strong></p>
+
+            <p>
+                Prepared with care according to the principles of natural tradition and the philosophy of <em>Viriditas</em>, <strong>Viriditas Temperantia</strong> represents the encounter between herbal wisdom, integral well-being, and contemporary research.
+            </p>
+
+            <p>
+                The roots of this formulation are inspired by the work of <strong>Saint Hildegard of Bingen</strong>, mystic, abbess, healer, and Doctor of the Church. In her writings, <em>Viriditas</em> represents the vital force that God placed within creation: the principle of growth, renewal, and harmony that sustains life.
+            </p>
+
+            <p>
+                According to the Hildegardian vision, health and well-being stem from the balance between body, mind, and spirit. When this harmony fades, human beings lose part of their vitality. When it is found again, the individual flourishes like a garden nourished by light.
+            </p>
+
+          
+            <p>
+                Viriditas Temperantia is designed to support a balanced lifestyle and promote:
+            </p>
+
+            <ul>
+                <li>Support for energy-yielding metabolism.</li>
+                <li>A sense of vitality and general well-being.</li>
+                <li>Support for weight management within the context of a balanced diet.</li>
+                <li>Enhancement of body awareness.</li>
+                <li>Harmonization of daily habits.</li>
+                <li>Support for maintaining psychophysical balance.</li>
+            </ul>
+
+            <h2>The Way of Temperance</h2>
+
+            <p>
+                The name <em>Temperantia</em> recalls one of the great virtues of the Christian tradition: temperance.
+            </p>
+
+            <p class="center-verse">
+                Not deprivation, but the right measure.<br>
+                Not excess, but balance.<br>
+                Not the pursuit of external perfection, but the return to inner harmony.
+            </p>
+
+            <h2>Secret Artisanal Preparation</h2>
+
+            <p>
+                Every batch of <strong>Viriditas Temperantia</strong> is crafted artisanally in limited quantities using an exclusive methodology inspired by the principles of European herbal tradition and the philosophy of Viriditas.
+            </p>
+
+            <p>
+                Carefully selected raw materials are processed with patience and respect for their natural balances. Every phase of preparation is carried out with deep dedication, following rigorous standards of quality and purity.
+            </p>
+
+            <p>
+                The formulation stems from years of research, study, and passion for the natural wisdom of Saint Hildegard of Bingen. The complete preparation process constitutes a reserved artisanal heritage, guarded with discretion and handed down according to the highest criteria of excellence.
+            </p>
+
+            <p>
+                More than a simple product, Viriditas Temperantia represents a philosophy of harmony between nature, nourishment, and integral well-being.
+            </p>
+
+            <h2>A Philosophy of Life</h2>
+
+         
+
+
+<section class="content-section">
+    
+    <h2>The Recommended Hildegardian Diet</h2>
+    <h3>Tradition and Nutritional Research</h3>
+
+    <p>
+        The philosophy of <strong>Viriditas Temperantia</strong> draws inspiration from foods that occupy a central place in the dietary writings of <strong>Saint Hildegard of Bingen</strong>, many of which continue to attract interest in modern nutritional science. Among these, <strong>spelt (farro)</strong> stands as the cornerstone of the Hildegardian tradition due to its balanced nutritional profile, characterized by complex carbohydrates, dietary fiber, plant-based proteins, and essential micronutrients.
     </p>
 
     <p>
-        Through the centuries this vital force continued to endure, reaching, according
-        to the studies of Dr. Eleazar Majors, even the elites of the twentieth century,
-        who sought renewed physical endurance and spiritual strength through the
-        regenerative power of Hildegard's Viriditas.
-    </p>
-
-    <h2>Who Was Hildegard of Bingen?</h2>
-
-    <p>
-        Born in 1098 into a noble German family and passing away in 1179,
-        Hildegard of Bingen is regarded as one of the most extraordinary and
-        luminous figures of the Christian Middle Ages.
+        The recommended dietary approach also emphasizes vegetables and natural foods rich in bioactive compounds, including <strong>fennel, celery, leek, cabbage, apples, walnuts, almonds, and honey</strong>. These foods provide fiber, polyphenols, flavonoids, vitamins, and minerals that contribute to a varied and balanced diet. Traditional aromatic and medicinal herbs associated with Hildegardian culture, such as <strong>lemon balm, sage, nettle, and fennel</strong>, are appreciated for their naturally occurring plant compounds and their role within a healthy lifestyle.
     </p>
 
     <p>
-        A Benedictine abbess, mystic, visionary, composer, scientist,
-        physician, poet, and philosopher, she is universally recognized as one of
-        the greatest polymaths of her era and one of the most influential figures
-        in Western mysticism.
+        The <strong>Viriditas Temperantia</strong> approach prioritizes minimally processed, nutrient-dense ingredients, in line with modern dietary recommendations that emphasize whole grains, vegetables, high-quality fats, and an adequate intake of beneficial phytonutrients. From this perspective, well-being is understood not as the result of a single ingredient, but as the outcome of the synergy between balanced nutrition, healthy living habits, and respect for the body's natural biological rhythms.
     </p>
 
     <p>
-        From childhood she experienced divine visions of a living light
-        (umbra viventis lucis), which she described as the very energy of God
-        permeating creation. She called this force Viriditas,
-        the "greening power of life," an energy capable of bringing forth growth
-        in nature, supporting the human body, and renewing the spirit.
+        More than a simple selection of raw materials, the ingredients associated with <strong>Viriditas Temperantia</strong> represent the meeting point between Saint Hildegard's ancient vision of natural harmony and the modern understanding of nutrition's role in supporting energy, metabolic balance, and overall quality of life.
     </p>
 
-    <h2>The Tradition of Viriditas</h2>
+</section>
+
+
+
+
+
+<section class="content-section">
+
+    <h2>Philosophical Nutritional Profile</h2>
 
     <p>
-        The visions and wisdom of Viriditas did not disappear with the death
-        of Hildegard of Bingen. Her faithful secretary and disciple Volmar,
-        who had spent decades recording her revelations, preserved many of
-        her teachings for future generations.
-    </p>
-
-    <p>
-        According to the studies of Dr. Eleazar Majors, this knowledge continued
-        its journey through the centuries, crossing different eras and schools of thought
-        while preserving the ancient quest for harmony between vital energy,
-        physical well-being, and spiritual growth.
+        <strong>Viriditas Temperantia</strong> draws inspiration from carefully selected ingredients valued both for their nutritional qualities and for their role within the Hildegardian dietary tradition. This approach emphasizes foods rich in fiber, micronutrients, phytochemicals, and naturally occurring plant compounds, incorporated into a balanced and wholesome lifestyle.
     </p>
 
     <p>
-        Today, Viriditas Alchemy draws inspiration from this tradition and from
-        Hildegard's vision of vital force, embracing an approach that unites
-        nature, knowledge, and well-being.
+        The synergy between ancient grains, medicinal herbs, and natural ingredients reflects a vision of well-being that places harmony between nutrition, metabolic balance, and quality of life at its center.
     </p>
+
+    <p>
+        More than a simple selection of raw materials, the ingredients associated with <strong>Viriditas Temperantia</strong> represent a meeting point between Saint Hildegard's ancient understanding of natural harmony and the modern appreciation of nutrition's role in supporting energy, balance, and overall vitality.
+    </p>
+
+    <blockquote class="quote">
+        <em>
+            "Nature offers mankind everything necessary for sustenance; wisdom consists in knowing how to use it well."
+        </em>
+        <br>
+        <span class="quote-author">
+            — Tradition attributed to Saint Hildegard of Bingen
+        </span>
+    </blockquote>
+
+</section>
+
+
+
+
+
+
+<style>
+.image-container {
+    text-align: center;
+}
+
+.viriditas-image {
+    width: 60%;
+    max-width: 500px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+</style>
+
+<div class="image-container">
+    <img src="dietviriditas.jpg"
+         alt="The Recommended Hildegardian Diet"
+         class="viriditas-image">
+</div>
+
+
+
+
+
+<section class="content-section">
+
+    
+
+
+<h2>Words of Wisdom from Saint Hildegard of Bingen</h2>
+
+<p>
+Throughout her visions, theological writings, correspondence, and reflections on nature and humanity, <strong>Saint Hildegard of Bingen</strong> expressed a profound understanding of the relationship between body, soul, nature, and divine wisdom. The following passages represent some of the most enduring themes of her thought and continue to inspire seekers of harmony, health, and spiritual renewal.
+</p>
+
+<div class="wisdom-quotes">
+
+    <p><em>"Man should first consider all his actions within his heart before carrying them out."</em></p>
+
+    <p><em>"Eternity is like a wheel that has neither beginning nor end."</em></p>
+
+    <p><em>"Man possesses within himself three paths through which life unfolds: the soul, the body, and the senses."</em></p>
+
+    <p><em>"Every creature is connected to another, and every being is sustained by another."</em></p>
+
+    <p><em>"The blades of grass cannot comprehend the field from which they spring."</em></p>
+
+    <p><em>"The heart possesses the quality of knowledge, the liver of feeling, and the lungs of living vitality."</em></p>
+
+    <p><em>"Fire, air, water, and earth are present within man; from these elements he is formed."</em></p>
+
+    <p><em>"The stomach absorbs all with which a person nourishes himself; therefore moderation is the guardian of health."</em></p>
+
+    <p><em>"The soul loves the body because God created it."</em></p>
+
+    <p><em>"Man is the full work of the wonders of God."</em></p>
+
+    <p><em>"All nature is at the service of humanity, and humanity should cooperate with nature."</em></p>
+
+    <p><em>"Hope is the green shoot that announces the coming of spring."</em></p>
+
+    <p><em>"The living light shines through all creation."</em></p>
+
+    <p><em>"Viriditas is the greening power through which creation is continually renewed."</em></p>
+
+</div>
+
+<p>
+Together these teachings reveal a worldview in which wisdom, moderation, compassion, and reverence for nature form the foundation of a flourishing life. Nearly nine centuries later, Saint Hildegard's voice continues to remind humanity that true well-being emerges when body, mind, soul, and creation exist in harmony.
+</p>
+
+
+<h3>The Art of Wonder: Surreal Advertising and Creative Storytelling</h3>
+
+<p>
+Among the most recognizable features of the Viriditas Alchemy project are the extraordinary advertising illustrations created under the artistic direction of <strong>Dr. Eadweard Eleazar Majors</strong>. Inspired by vintage advertising, comic fantasy, pulp illustration, alchemical symbolism, and absurdist humor, these images deliberately challenge the conventions of traditional wellness marketing.
+</p>
+
+<p>
+In this imaginative universe, eccentric wizards fly across the cosmos aboard enchanted machines, astronauts ride capybaras through distant galaxies, skeletons celebrate impossible transformations beneath the stars, and mysterious elixirs appear to defy the limits of gravity and ordinary reality. These scenes are not intended as literal claims, but as playful visual allegories designed to entertain, surprise, and spark the imagination.
+</p>
+
+<p>
+Drawing inspiration from nineteenth-century patent medicines, medieval manuscripts, science-fiction magazine covers, and fantastical storytelling, the campaign transforms every advertisement into a miniature work of art. Humor, irony, and visual extravagance become tools through which ordinary promotional material is elevated into something memorable and culturally distinctive.
+</p>
+
+<p>
+According to Dr. Majors, modern advertising often sacrifices creativity in favor of predictability. Viriditas Alchemy therefore embraces a different philosophy: communication should not merely inform, but also inspire. Each poster is conceived to evoke curiosity, amusement, and a sense of wonder, inviting viewers into a world where imagination remains as important as knowledge.
+</p>
+
+<p>
+From flying alchemists and cosmic voyages to impossible transformations and mythical adventures, these illustrations form an artistic collection that reflects the broader spirit of Viriditas Alchemy: a celebration of creativity, symbolism, beauty, and the enduring human capacity to imagine realities beyond the ordinary.
+</p>
+
+
+<style>
+.ad-gallery {
+    text-align: center;
+}
+
+.ad-gallery img {
+    width: 180px;      /* dimensione ridotta */
+    height: auto;
+    margin: 10px;
+    border: 3px solid #b89653;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+</style>
+
+<div class="ad-gallery">
+
+    <img src="viriditas1.jpg"
+         alt="Viriditas Temperantia Vintage Advertisement">
+
+    <img src="viriditas2.jpg"
+         alt="Viriditas Temperantia Cosmic Advertisement">
+
+    <img src="viriditas3.jpg"
+         alt="Viriditas Temperantia Alchemical Advertisement">
+
+</div>
+
+
+
+
+<section class="contact-section">
+
+    <h2>Contact Viriditas Alchemy</h2>
+
+    <p>
+        For information regarding <strong>Viriditas Temperantia</strong>, the Viriditas Alchemy philosophy, recommended use, ingredients, or the Hildegardian tradition that inspires our work, you may contact our team directly via WhatsApp.
+    </p>
+
+    <p>
+        Our support service is available <strong>24 hours a day, 7 days a week</strong>, offering prompt assistance and personalized guidance for those wishing to learn more about the Viriditas path and our artisanal formulations.
+    </p>
+
+    <p>
+        To speak directly with a <strong>Viriditas Alchemy specialist</strong>, send a message at:
+    </p>
+
+    <p style="text-align:center; font-size:1.3em;">
+        <strong>WhatsApp: +44 7344 858576</strong>
+    </p>
+
+    <p style="text-align:center;">
+        <a href="https://wa.me/447344858576" target="_blank">
+            Send a WhatsApp Message
+        </a>
+    </p>
+
+    <blockquote class="quote">
+        <em>
+            "Knowledge grows through dialogue, and wisdom flourishes when it is shared."
+        </em>
+    </blockquote>
+
+</section>
+
+
+
+
+
+        </article>
+    </main>
 
 </body>
-
 </html>
